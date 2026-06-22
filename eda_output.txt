@@ -1,0 +1,127 @@
+TRAIN shape: (77299, 11)
+TEST shape: (41778, 10)
+SUBMISSION shape: (5, 2)
+
+=== TRAIN COLUMNS ===
+  Index: dtype=int64, nunique=77299, nulls=0
+  geohash: dtype=object, nunique=1249, nulls=0
+  day: dtype=int64, nunique=2, nulls=0
+  timestamp: dtype=object, nunique=96, nulls=0
+  demand: dtype=float64, nunique=76715, nulls=0
+  RoadType: dtype=object, nunique=3, nulls=600
+  NumberofLanes: dtype=int64, nunique=5, nulls=0
+  LargeVehicles: dtype=object, nunique=2, nulls=0
+  Landmarks: dtype=object, nunique=2, nulls=0
+  Temperature: dtype=float64, nunique=74804, nulls=2495
+  Weather: dtype=object, nunique=4, nulls=797
+
+=== TEST COLUMNS ===
+  Index: dtype=int64, nunique=41778, nulls=0
+  geohash: dtype=object, nunique=1190, nulls=0
+  day: dtype=int64, nunique=1, nulls=0
+  timestamp: dtype=object, nunique=47, nulls=0
+  RoadType: dtype=object, nunique=3, nulls=324
+  NumberofLanes: dtype=int64, nunique=5, nulls=0
+  LargeVehicles: dtype=object, nunique=2, nulls=0
+  Landmarks: dtype=object, nunique=2, nulls=0
+  Temperature: dtype=float64, nunique=40429, nulls=1349
+  Weather: dtype=object, nunique=4, nulls=431
+
+=== DAY VALUES ===
+Train days: [np.int64(48), np.int64(49)]
+Test days: [np.int64(49)]
+
+=== GEOHASH ===
+Train geohash nunique: 1249
+Test geohash nunique: 1190
+Geohash sample: ['qp02z1', 'qp02zt', 'qp08bj', 'qp08gt', 'qp02zq']
+Geohash len: {6: 77299}
+Geohash overlap: 1180 out of 1190 test geohashes
+
+=== TIMESTAMP ===
+Train timestamp nunique: 96
+Test timestamp nunique: 47
+Timestamp samples: ['0:0', '0:15', '0:30', '0:45', '10:0', '10:15', '10:30', '10:45', '11:0', '11:15']
+Timestamp overlap: 47 out of 47
+
+=== DEMAND ===
+min: 6.245650130093708e-07
+max: 1.0
+mean: 0.09394238120172715
+median: 0.0477599362718394
+std: 0.14219052638818053
+skew: 3.7285172887316627
+percentiles: {0.01: 0.00062495657517672, 0.05: 0.00317239937506721, 0.25: 0.0182272313088053, 0.5: 0.0477599362718394, 0.75: 0.1085951157589521, 0.95: 0.33585657944598946, 0.99: 0.8622935899853418}
+
+=== CATEGORICAL COLS ===
+
+RoadType:
+RoadType
+Residential    69230
+Street          3909
+Highway         3560
+
+Weather:
+Weather
+Sunny    27717
+Rainy    20824
+Foggy    20243
+Snowy     7718
+
+LargeVehicles:
+LargeVehicles
+Not Allowed    50673
+Allowed        26626
+
+Landmarks:
+Landmarks
+Yes    52042
+No     25257
+
+NumberofLanes:
+NumberofLanes
+1    27411
+2    24127
+3    23919
+4      926
+5      916
+
+=== TEMPERATURE ===
+min: -14.935096760357844, max: 48.2514326535093, mean: 16.41
+nulls: 2495
+
+=== DAY-48 LOOKUP ANALYSIS ===
+Train day 48 rows: 69427
+Test rows: 41778
+Day-48 geohash+timestamp matches with test: 37136 / 41778 (88.9%)
+
+=== TRAIN HEAD ===
+   Index geohash  day timestamp    demand     RoadType  NumberofLanes LargeVehicles Landmarks  Temperature Weather
+0      0  qp02z1   48       0:0  0.048804          NaN              1   Not Allowed        No          NaN     NaN
+1      1  qp02zt   48       0:0  0.118507  Residential              3       Allowed       Yes    31.104565   Sunny
+2      2  qp08bj   48       0:0  0.027132  Residential              1   Not Allowed        No    25.919267   Sunny
+3      3  qp08gt   48       0:0  0.003272  Residential              1   Not Allowed        No          NaN   Rainy
+4      4  qp02zq   48       0:0  0.010819  Residential              1   Not Allowed        No    10.803667   Rainy
+
+=== TEST HEAD ===
+   Index geohash  day timestamp     RoadType  NumberofLanes LargeVehicles Landmarks  Temperature Weather
+0      0  qp02z1   49      2:15          NaN              1   Not Allowed        No          NaN     NaN
+1      1  qp02z9   49      2:15  Residential              1   Not Allowed        No     6.476213   Snowy
+2      2  qp02yf   49      2:15  Residential              3       Allowed       Yes    22.318203   Sunny
+3      3  qp02z6   49      2:15  Residential              2   Not Allowed       Yes          NaN   Rainy
+4      4  qp02zd   49      2:15  Residential              1   Not Allowed        No    18.266162   Foggy
+
+=== SAMPLE SUBMISSION ===
+   Index    demand
+0      0  0.090768
+1      1  0.089885
+2      2  0.007037
+3      3  0.079087
+4      4  0.054636
+
+=== ROWS PER DAY (TRAIN) ===
+day
+48    69427
+49     7872
+Day 48: 69427 rows, 1241 geohashes, 96 timestamps
+Day 49: 7872 rows, 1078 geohashes, 9 timestamps
